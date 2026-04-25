@@ -1,0 +1,54 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.16.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build.js",
+    "start": "node dist/index.js",
+    "dev": "npx tsx src/index.ts",
+    "deploy": "npm run build && npm start",
+    "postinstall": "npm run build",
+    "render-build": "rm -rf node_modules package-lock.json && npm install && npm run build",
+    "render-start": "npm start",
+    "clean": "rm -rf node_modules package-lock.json dist .npm",
+    "setup": "node setup.js",
+    "build-skip-types": "tsc --skipLibCheck --noEmitOnError false"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@langchain/core": "^0.3.55",
+    "@langchain/openai": "^0.5.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "hono": "^4.7.9",
+    "langchain": "^0.3.25",
+    "mammoth": "^1.9.0",
+    "mongodb": "^6.16.0",
+    "mongoose": "^8.14.3",
+    "openai": "^4.98.0",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^4.0.379",
+    "strip-bom": "^3.0.0",
+    "strip-json-comments": "^2.0.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "@types/strip-bom": "^3.0.0",
+    "@types/strip-json-comments": "^0.0.30",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.8.3"
+  }
+}

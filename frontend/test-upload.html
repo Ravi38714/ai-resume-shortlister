@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            background: #f9f9f9;
+        }
+        .upload-area.dragover {
+            border-color: #007bff;
+            background: #e3f2fd;
+        }
+        .file-list {
+            margin-top: 20px;
+        }
+        .file-item {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .debug {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>File Upload Test</h1>
+    
+    <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" multiple accept=".pdf,.docx" style="display: none;">
+        <p><strong>Click to upload</strong> or drag and drop</p>
+        <p>PDF, DOCX files only</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="debug" id="debug"></div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const debug = document.getElementById('debug');
+        
+        let files = [];
+
+        function updateDebug() {
+            debug.innerHTML = `
+                <strong>Debug Info:</strong><br>
+                Files selected: ${files.length}<br>
+                ${files.map((f, i) => `File ${i}: ${f.name} (${f.size} bytes, ${f.type})`).join('<br>')}
+            `;
+        }
+
+        function updateFileList() {
+            fileList.innerHTML = '';
+            files.forEach((file, index) => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                    <button onclick="removeFile(${index})">Remove</button>
+                `;
+                fileList.appendChild(div);
+            });
+            updateDebug();
+        }
+
+        function removeFile(index) {
+            files.splice(index, 1);
+            updateFileList();
+        }
+
+        function handleFiles(fileList) {
+            console.log('Handling files:', fileList);
+            const newFiles = Array.from(fileList).filter(file => {
+                const isValidType = file.type === 'application/pdf' || 
+                                   file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+                                   file.name.toLowerCase().endsWith('.pdf') ||
+                                   file.name.toLowerCase().endsWith('.docx');
+                
+                if (!isValidType) {
+                    alert(`Invalid file type: ${file.name}`);
+                    return false;
+                }
+                
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File too large: ${file.name}`);
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            files = [...files, ...newFiles];
+            updateFileList();
+        }
+
+        // Click to upload
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            console.log('File input changed:', e.target.files);
+            handleFiles(e.target.files);
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            console.log('Files dropped:', e.dataTransfer.files);
+            handleFiles(e.dataTransfer.files);
+        });
+
+        updateDebug();
+    </script>
+</body>
+</html> 

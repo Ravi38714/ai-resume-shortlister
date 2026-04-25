@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "noEmitOnError": false,
+    "skipDefaultLibCheck": true,
+    "types": [],
+    "noImplicitAny": false,
+    "noImplicitReturns": false,
+    "noImplicitThis": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "strict": false
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.d.ts",
+    "**/node_modules/**"
+  ]
+} 
